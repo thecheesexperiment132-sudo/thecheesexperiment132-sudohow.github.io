@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mas Pizza | Authentic Flavors</title>
+    <style>
+        :root {
+            --brand-yellow: #ffcc00;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Header Section */
+        header {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .hero-bubble {
+            background-color: var(--brand-yellow);
+            color: black;
+            padding: 40px 80px;
+            border-radius: 100px;
+            font-size: 4rem;
+            font-weight: 900;
+            box-shadow: 0 10px 30px rgba(255, 204, 0, 0.3);
+            transform: scale(1);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-bubble:hover {
+            transform: scale(1.05);
+        }
+
+        .scroll-indicator {
+            margin-top: 20px;
+            color: #555;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Menu Section */
+        .menu-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .pizza-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 150px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .pizza-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pizza-img {
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            margin-bottom: -30px; /* Overlap effect */
+            z-index: 1;
+        }
+
+        .info-bubble {
+            background-color: var(--brand-yellow);
+            color: black;
+            padding: 20px 40px;
+            border-radius: 50px;
+            z-index: 2;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            min-width: 250px;
+        }
+
+        .info-bubble h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .info-bubble p {
+            font-weight: 600;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hero-bubble">Mas Pizza</div>
+        <div class="scroll-indicator">Scroll to taste</div>
+    </header>
+
+    <div class="menu-container">
+        <!-- Pizza 1 -->
+        <div class="pizza-card">
+            <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=80&w=1000&auto=format&fit=crop" alt="Margherita" class="pizza-img">
+            <div class="info-bubble">
+                <h2>The Classic</h2>
+                <p>Avg. Price: $12.00</p>
+            </div>
+        </div>
+
+        <!-- Pizza 2 -->
+        <div class="pizza-card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1000&auto=format&fit=crop" alt="Pepperoni" class="pizza-img">
+            <div class="info-bubble">
+                <h2>Fiery Pepperoni</h2>
+                <p>Avg. Price: $15.50</p>
+            </div>
+        </div>
+
+        <!-- Pizza 3 -->
+        <div class="pizza-card">
+            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?q=80&w=1000&auto=format&fit=crop" alt="Veggie" class="pizza-img">
+            <div class="info-bubble">
+                <h2>Garden Fresh</h2>
+                <p>Avg. Price: $14.00</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 Mas Pizza - Freshness in every bubble.
+    </footer>
+
+    <script>
+        // Simple Intersection Observer to trigger the fade-in effect
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.pizza-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
